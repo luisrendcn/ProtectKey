@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "adversia-detect"
+version = "0.1.0"
+description = "Prototipo academico para detectar comportamientos adversariales en sistemas de IA autonoma."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [
+  { name = "Alejandro / Luis" }
+]
+dependencies = [
+  "fastapi>=0.111",
+  "uvicorn[standard]>=0.30",
+  "pydantic>=2.7",
+  "numpy>=1.26",
+  "scikit-learn>=1.5"
+]
+
+[project.optional-dependencies]
+dev = [
+  "httpx>=0.27"
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
