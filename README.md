@@ -34,7 +34,7 @@ tests/
 
 ## Requisitos
 
-- Python 3.11 o superior
+- Python 3.13 o superior
 - FastAPI
 - Uvicorn
 - Pydantic
