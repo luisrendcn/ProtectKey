@@ -2,8 +2,11 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
-export default defineConfig(({ command }) => ({
-  plugins: [react(), ...(command === 'serve' ? [monitorProxy()] : [])],
+export default defineConfig(({ command, mode }) => ({
+  plugins: [
+    react(),
+    ...(command === 'serve' && mode !== 'public-demo' ? [monitorProxy()] : []),
+  ],
 
   server: {
     host: '0.0.0.0',

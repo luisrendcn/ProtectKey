@@ -22,6 +22,7 @@ import SOCDashboard from "./components/SOCDashboard";
 import LearningLab from "./components/LearningLab";
 import HistoryWorkspace from "./components/HistoryWorkspace";
 import "./soc.css";
+import PublicDemo from "./PublicDemo";
 
 const API_URL = "";
 
@@ -832,6 +833,10 @@ function ProtecKey() {
 }
 
 function App() {
+  if (import.meta.env.VITE_PUBLIC_DEMO === "true") {
+    return <PublicDemo />;
+  }
+
   return (
     <BrowserRouter>
       <LiveMonitorProvider>

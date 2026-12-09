@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: proteckey-laboratorio
+    runtime: static
+    repo: https://github.com/luisrendcn/ProtectKey
+    branch: main
+    buildCommand: cd frontend && npm ci && npm run build -- --mode public-demo
+    staticPublishPath: frontend/dist
+    envVars:
+      - key: NODE_VERSION
+        value: 22.16.0
+      - key: VITE_PUBLIC_DEMO
+        value: "true"
